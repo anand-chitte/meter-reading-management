@@ -1,0 +1,40 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: metering-platform
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 26MB
+  datasource:
+    url: jdbc:postgresql://localhost:5433/water-utility
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+jwt:
+  secret: ${JWT_SECRET:change-me-dev-secret-change-me-dev-secret}
+  expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+  refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:2592000000}
+
+rustfs:
+  endpoint: http://localhost:9000
+  access-key: ${RUSTFS_ACCESS_KEY:}
+  secret-key: ${RUSTFS_SECRET_KEY:}
+  region: ap-south-1
+  bucket: water-utility
+
+#springdoc:
+#  swagger-ui:
+#    url: /swagger-ui.html
+#  api-docs:
+#    url: /v3/api-docs
